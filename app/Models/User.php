@@ -46,4 +46,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isPpdbAdmin(): bool
+    {
+        $whitelist = explode(',', config('ppdb.admin_emails', ''));
+        $whitelist = array_map(fn($e) => trim(strtolower($e)), $whitelist);
+
+        return in_array(strtolower($this->email), $whitelist, true);
+    }
 }
