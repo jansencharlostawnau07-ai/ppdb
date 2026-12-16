@@ -151,9 +151,9 @@ class PpdbController extends Controller
             $buktiTransfer = $request->file('bukti_transfer')->store('ppdb/bukti_transfer', 'private');
         }
 
-        DB::transaction(function () use ($request, $draft, $buktiTransfer) {
-            $nomor = $this->generateNomorPendaftaran($request->gelombang);
+        $nomor = $this->generateNomorPendaftaran($request->gelombang);
 
+        DB::transaction(function () use ($request, $draft, $buktiTransfer, $nomor) {
             $kategoriLabel = [
                 'Y' => 'YPSB',
                 'S' => 'Suster',

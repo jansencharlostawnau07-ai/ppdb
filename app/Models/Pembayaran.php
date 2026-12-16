@@ -11,6 +11,8 @@ class Pembayaran extends Model
 {
     use HasFactory;
 
+    protected $table = 'pembayaran';
+
     protected $fillable = [
         'ppdb_registration_id',
         'jenis_pembayaran',
