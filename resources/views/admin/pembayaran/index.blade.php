@@ -1,6 +1,6 @@
 <x-ppdb-layout title="Manajemen Pembayaran">
-    <h2 class="text-2xl font-bold mb-6 text-blue-900">Manajemen Pembayaran</h2>
-    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 mb-6">
+    <h2 class="text-xl font-bold mb-6 text-blue-900">Manajemen Pembayaran</h2>
+    <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 mb-6">
         <div class="flex justify-between items-center mb-4">
             <span class="text-sm text-gray-600">{{ $pembayaran->total() }} data pembayaran</span>
         </div>
@@ -28,7 +28,7 @@
                             <td class="px-4 py-3 text-center">
                                 <span class="inline-flex px-2 py-1 rounded text-xs font-bold
                                     @if($p->status === 'lunas') bg-green-100 text-green-700
-                                    @elseif($p->status === 'partial') bg-yellow-100 text-yellow-700
+                                    @elseif($p->status === 'partial') bg-amber-100 text-amber-700
                                     @else bg-red-100 text-red-700
                                     @endif">
                                     {{ $p->status }}
