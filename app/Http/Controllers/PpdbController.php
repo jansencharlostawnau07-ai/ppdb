@@ -80,6 +80,26 @@ class PpdbController extends Controller
         return view('ppdb.daftar_submit', compact('data'));
     }
 
+    public function saveDraft(Request $request)
+    {
+        $request->validate([
+            'step' => ['required', 'integer', 'min:1', 'max:4'],
+            'data' => ['nullable', 'array'],
+        ]);
+
+        $sessionKey = $request->session()->getId();
+
+        PpdbDraft::updateOrCreate(
+            ['session_key' => $sessionKey],
+            [
+                'data' => $request->input('data', []),
+                'step' => $request->input('step', 1),
+            ]
+        );
+
+        return response()->json(['ok' => true]);
+    }
+
     public function store(Request $request)
     {
         $request->validate([

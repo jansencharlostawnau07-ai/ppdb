@@ -13,6 +13,11 @@ class AdminKelasController extends Controller
         return view('admin.kelas.index', compact('kelas'));
     }
 
+    public function show(Kelas $kelas)
+    {
+        return view('admin.kelas.show', compact('kelas'));
+    }
+
     public function create()
     {
         return view('admin.kelas.create');

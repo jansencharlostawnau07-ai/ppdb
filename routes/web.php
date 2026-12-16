@@ -19,6 +19,7 @@ Route::get('/faq', [PpdbController::class, 'faq'])->name('ppdb.faq');
 /* Formulir pendaftaran 4 langkah */
 Route::get('/daftar', [PpdbController::class, 'daftarForm'])->name('ppdb.daftar.form');
 Route::get('/daftar/submit', [PpdbController::class, 'daftarSubmit'])->name('ppdb.daftar.submit');
+Route::post('/daftar/draft', [PpdbController::class, 'saveDraft'])->name('ppdb.daftar.draft');
 Route::post('/daftar', [PpdbController::class, 'store'])->name('ppdb.daftar.store')
     ->middleware('throttle:10,1');
 
@@ -50,13 +51,18 @@ Route::get('/auth/google/redirect', [AppAuthController::class, 'googleRedirect']
 Route::get('/auth/google/callback', [AppAuthController::class, 'googleCallback'])->name('ppdb.google.callback');
 
 /* ============================================================================
- * ADMIN (middleware ppdb.admin)
+ * ADMIN LOGIN (tidak perlu middleware admin)
  * ============================================================================ */
-Route::prefix('admin')->name('admin.')->middleware(['ppdb.admin'])->group(function () {
+Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminPpdbController::class, 'showLogin'])->name('login');
     Route::post('/login', [AdminPpdbController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
     Route::post('/logout', [AdminPpdbController::class, 'logout'])->name('logout');
+});
 
+/* ============================================================================
+ * ADMIN (middleware ppdb.admin)
+ * ============================================================================ */
+Route::prefix('admin')->name('admin.')->middleware(['ppdb.admin'])->group(function () {
     Route::get('/', [AdminPpdbController::class, 'dashboard'])->name('dashboard');
     Route::get('/pendaftar/{pendaftar}', [AdminPpdbController::class, 'show'])->name('show');
     Route::get('/pendaftar/{pendaftar}/edit', [AdminPpdbController::class, 'edit'])->name('edit');

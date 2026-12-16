@@ -15,11 +15,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admin default PPDB
+        $adminEmail = collect(explode(',', config('ppdb.admin_emails')))->first() ?? 'admin@smasantopaulus.sch.id';
+        User::create([
+            'name' => 'Admin PPDB',
+            'email' => trim($adminEmail),
+            'password' => bcrypt('ppdb123'),
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Kelas contoh
+        \App\Models\Kelas::insert([
+            ['nama_kelas' => 'X IPA 1', 'tingkat' => 'X', 'jurusan' => 'IPA', 'kapasitas' => 36, 'created_at' => now(), 'updated_at' => now()],
+            ['nama_kelas' => 'X IPA 2', 'tingkat' => 'X', 'jurusan' => 'IPA', 'kapasitas' => 36, 'created_at' => now(), 'updated_at' => now()],
+            ['nama_kelas' => 'X IPS 1', 'tingkat' => 'X', 'jurusan' => 'IPS', 'kapasitas' => 36, 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

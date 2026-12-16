@@ -88,6 +88,6 @@ class AppAuthController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('ppdb.home')->with('success', 'Selamat datang, '.$user->name.');
+        return redirect()->route('ppdb.home')->with('success', 'Selamat datang, '.$user->name.'.');
     }
 }
